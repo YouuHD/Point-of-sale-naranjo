@@ -16,8 +16,12 @@ import {
     titleDialog: string;
     descriptionDialog: string;
     children?: React.ReactNode;
+    productData?: {
+        id: string;
+        name: string;
+    }[];
   }
-export default function DialogPOS({textButton, iconContent, titleDialog, descriptionDialog, children}: Readonly<Props>){
+export default function DialogPOS({textButton, iconContent, titleDialog, descriptionDialog, children, productData}: Readonly<Props>){
     return(
         <Dialog>
             <DialogTrigger asChild>
