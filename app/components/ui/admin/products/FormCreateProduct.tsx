@@ -11,6 +11,7 @@ import SelectItems from "~/components/ui/admin/SelectItems";
 import { RiAddLine } from "react-icons/ri";
 import { RiCornerDownLeftFill } from "react-icons/ri";
 import { useState } from "react";
+import BarcodeScannerDialog  from "~/components/ui/general/BarCodeScanner";
 
 type Props = {
     categoryData: {
@@ -20,17 +21,29 @@ type Props = {
 }
 
 export default function FromCreateProduct({ categoryData }: Props) {
-    console.log(categoryData);
+    //console.log(categoryData);
+    const [codigoInput, setCodigoInput] = useState("");
+    console.log(codigoInput)
 
     return (
         <>
+            <Label htmlFor="reader">Lector de CB</Label>
+            <BarcodeScannerDialog onCodeScanned={(codigo) => setCodigoInput(codigo)}/>
             <Form method="post" className="flex flex-col items-center bg-[#fafbfb] dark:bg-[#252525] w-9/12">
                 <div className="flex-col">
                     <div className="flex flex-row items-center justify-start space-x-4">
                         <div className="flex flex-col space-y-2">
+                            
                             <Label htmlFor="barCode">Codigo de Barras</Label>
                             <div className="flex flex-row items-center space-x-3">
-                                <Input id="barCode" name="barCode" className=" w-56" placeholder="ejem. 59012341234567" />
+                                <Input 
+                                    id="barCode" 
+                                    name="barCode" 
+                                    className=" w-56" 
+                                    placeholder="ejem. 59012341234567" 
+                                    value={codigoInput}
+                                    onChange={(e) => setCodigoInput(e.target.value)}
+                                    />
                                 <TooltipInfo
                                     element={<IoMdHelpCircleOutline className="text-[#5a6e8a] w-5 h-5" />}
                                     text="Aqui ingresas el codigo de barras de tus productos"
