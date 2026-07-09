@@ -6,7 +6,7 @@ export default function Header(){
     const location = useLocation();
     
     type PagePaths = 
-        '/' | '/pos' | '/new_pos' | '/inventory' | 
+        '/' | '/pos' | '/new_pos' | '/sales' | '/inventory' | 
         '/admin' | '/admin/users' | 
         '/admin/products' | '/admin/categories' | 
         '/admin/rol' | '/admin/report' | '/admin/code';
@@ -17,7 +17,7 @@ export default function Header(){
     'Usuarios' | 'Productos' | 
     'Categorias' | 'Roles y permisos' | 
     'Reportes' | 'Código de barras' | 
-    'Página Desconocida';
+    'Página Desconocida' | 'Ventas';
 
     const pageName: Record<PagePaths, PageNames> = {
         '/': 'Dashboard',
@@ -31,6 +31,7 @@ export default function Header(){
         '/admin/rol': 'Roles y permisos',
         '/admin/report': 'Reportes',
         '/admin/code': 'Código de barras',
+        '/sales': 'Ventas'
     };
 
     const currentPath  = location.pathname as PagePaths;

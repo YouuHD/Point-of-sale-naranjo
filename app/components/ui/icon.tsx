@@ -9,6 +9,9 @@ import { RiDashboardHorizontalLine } from "react-icons/ri";
 import { RiShieldCheckLine } from "react-icons/ri";
 import { RiGitRepositoryLine } from "react-icons/ri";
 import { RiBarcodeBoxLine } from "react-icons/ri";
+import { FaAngleDown } from "react-icons/fa";
+import { GiHamburgerMenu } from "react-icons/gi";
+
 //Iconos para la UI del POS para cada producto
 import { FiCoffee } from "react-icons/fi";
 import { MdOutlineCookie } from "react-icons/md";
@@ -54,6 +57,8 @@ const iconsMap = {
     report: RiGitRepositoryLine,
     code: RiBarcodeBoxLine,
     archive: RiArchive2Line,
+    flecha: FaAngleDown,
+    menu: GiHamburgerMenu,
     
     Cafe: FiCoffee,
     Galletas: MdOutlineCookie,

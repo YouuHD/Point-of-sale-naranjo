@@ -19,6 +19,11 @@ export const routes: Route[] = [
         icon: 'cart',
     },
     {
+        name: 'Ventas',
+        path: '/sales',
+        icon: 'Cash',
+    },
+    {
         name: 'Inventario',
         path: '/inventory',
         icon: 'inventory',
