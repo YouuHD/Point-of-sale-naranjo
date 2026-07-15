@@ -12,11 +12,12 @@ type Props = {
     textFooter: string,
     iconContent: React.ReactElement,
     iconFooter: React.ReactElement,
+    className?: string,
 }
 
-export default function CardTopic({ textTitle, textFooter, iconContent, iconFooter }: Readonly<Props>) {
+export default function CardTopic({ textTitle, textFooter, iconContent, iconFooter, className }: Readonly<Props>) {
     return (
-        <Card className="bg-[#ebeef3] h-auto w-72 ">
+        <Card className={`bg-[#ebeef3] h-auto w-72 ${className}`}>
             <CardHeader>
                 <div className="flex flex-row justify-start items-end">
                     {iconContent}

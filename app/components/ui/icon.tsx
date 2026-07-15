@@ -11,6 +11,7 @@ import { RiGitRepositoryLine } from "react-icons/ri";
 import { RiBarcodeBoxLine } from "react-icons/ri";
 import { FaAngleDown } from "react-icons/fa";
 import { GiHamburgerMenu } from "react-icons/gi";
+import { FiSidebar } from "react-icons/fi";
 
 //Iconos para la UI del POS para cada producto
 import { FiCoffee } from "react-icons/fi";
@@ -44,6 +45,7 @@ import { FaRegCreditCard } from "react-icons/fa";
 import { BsCash } from "react-icons/bs";
 import { AiFillLike } from "react-icons/ai";
 import { IoArrowBack } from "react-icons/io5";
+import { GrDocumentMissing } from "react-icons/gr";
 
 const iconsMap = {
     home: FiHome,
@@ -91,7 +93,9 @@ const iconsMap = {
     Card : FaRegCreditCard,
     Cash : BsCash,
     Like : AiFillLike,
-    back : IoArrowBack 
+    back : IoArrowBack,
+    missing: GrDocumentMissing, 
+    sideBar : FiSidebar,
 }
 
 export type IconName = keyof typeof iconsMap
