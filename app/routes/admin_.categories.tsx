@@ -3,16 +3,17 @@ import { Link, useLoaderData } from "@remix-run/react";
 import { Button } from "~/components/ui/button"
 import TableCategories from "~/components/ui/admin/categories/TableCategories"
 import TooltipInfo from "~/components/ui/general/TooltipInfo";
-
+import { useState, useEffect } from "react";
 import prisma from "../../prisma/prisma"
 
 import useFilterCategories from "~/hooks/categories/useFilterCategory";
 
 import { RiAddLine, RiCornerDownLeftFill, RiDashboardHorizontalLine } from "react-icons/ri";
+import { PaginationSale } from "~/components/ui/ventas/paginationSale";
 
 export const loader = async () => {
     const categories = await prisma.category.findMany()
-    console.log(categories)
+    
     return {
         categories
     }
@@ -23,8 +24,25 @@ export default function Categories() {
     const { categories } = useLoaderData<typeof loader>();
     const { searchTerm, setSearchTerm, filteredCategory } = useFilterCategories(categories)
 
+    //paginación
+    const [paginaActual, setPaginaActual] = useState(1);
+    const categoriaPaginas = 6;
+        
+    useEffect(() => {
+        setPaginaActual(1);
+    }, [searchTerm]);
+        
+    const indiceInicial = (paginaActual -1 ) * categoriaPaginas;
+    const indiceFinal = indiceInicial + categoriaPaginas;
+        
+    const categoriaActual = filteredCategory.slice(indiceInicial, indiceFinal);
+        
+    const totalPaginas = Math.ceil(
+        filteredCategory.length / categoriaPaginas
+    )
+
     return (
-        <div className="items-center justify-start h-screen w-full space-y-4">
+        <div className="items-center justify-start w-full space-y-4">
             <div className="m-3 space-y-4">
                 <h1 className="flex flex-row items-end mb-3 text-2xl text-[#252525] dark:text-white">
                     <RiDashboardHorizontalLine className="text-[#5a6e8a] mr-1 w-10 h-10" />
@@ -61,8 +79,16 @@ export default function Categories() {
                     </Link>
                 </div>
                 <div className="flex flex-col items-center justify-center">
-                    <TableCategories data={filteredCategory} />
+                    <TableCategories data={categoriaActual} />
                 </div>
+                {totalPaginas > 1 && (
+                    <section id="Paginacion" className="mt-6">
+                    <PaginationSale 
+                        currentPage={paginaActual} 
+                        totalPages={totalPaginas}
+                        onPageChange={setPaginaActual}/>
+                    </section>
+                )}                
             </div>
 
         </div>

@@ -58,20 +58,21 @@ export default function Index() {
     <Fragment>
       <MainLayout className="flex flex-col bg-[#f6f6f6] dark:bg-[#252525]" as="main" Header={<Fragment></Fragment>}>
         <div className="grid w-full grid-cols-3  gap-12 p-10">
+          {/* Se cambiarán por info real de las base de datos y quiero colocar unos skeleton jsjs */}
           <CardChart textTitle="Ventas Totales" textDescription="$12,345 en los útimos 30 días" iconContent={<CiBoxes className="mr-3" />} textFooter="" texContent="" children={<LineChartComponent chartData={chartData3}/>} />
           <CardChart textTitle="Valor de Inventario" textDescription="$12,345 Nivel de existencia en los últimos 30 días" iconContent={<CiBoxes className="mr-3" />} textFooter="" texContent="" children={<BarChartComponent chartData={chartData}/>} />
           <CardChart textTitle="Nuevos Clientes" textDescription="123 nuevos clientes en los útimos 30 días" iconContent={<CiBoxes className="mr-3" />} textFooter="" texContent=""  children={<ScatterChartComponent chartData={chartData2}/>} />
           <CardChart textTitle="Gestión de Usuarios" textDescription="Administra los roles y permisos de tus empleados" iconContent={<CiBoxes className="mr-3" />} textFooter={<LinkTo text="Gestionar" link="/admin/users"/>} texContent="" children={
             <ScrollArea className="h-40 w-full">
-              <TableCard data={Table}/>
+              <TableCard key="gestion_usuarios" data={Table}/>
 			      </ScrollArea>}  />
           <CardChart textTitle="Gestión de Producto" textDescription="Agregar o editar productos a tu inventario" iconContent={<CiBoxes className="mr-3" />} textFooter={<LinkTo text="Gestionar" link="/admin/products"/>} texContent="" children={
             <ScrollArea className="h-40 w-full">
-              <TableCard data={Productos}/>
+              <TableCard key="gestion_productos" data={Productos}/>
 			      </ScrollArea>}/>
           <CardChart textTitle="Seguimiento" textDescription="Monitorear los niveles de existencias en tu inventario" iconContent={<CiBoxes className="mr-3" />} textFooter={<LinkTo text="Gestionar" link="/inventory"/>} texContent="" children={
             <ScrollArea className="h-40 w-full">
-              <TableCard data={Inventory}/>
+              <TableCard key="seguimineto" data={Inventory}/>
 			      </ScrollArea>}/>
         </div>
       </MainLayout>

@@ -1,24 +1,24 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Input } from "~/components/ui/input";
-import { Fragment } from "react/jsx-runtime";
 import MainLayout from "~/components/ui/Layouts/mainLayout";
 import CardPOS from "~/components/ui/pos/cardPos";
 import  {IconComponent, IconName} from "~/components/ui/icon";
 import {ScrollArea} from "~/components/ui/general/scrollArea";
 import DialogPOS from "~/components/ui/pos/DialogPos";
 import CardProduct from "~/components/ui/pos/cardProduct";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import  Cart from "~/components/ui/pos/cart";
 import { Badge } from "~/components/ui/badge";
-
+import { useEffect } from "react";
 import { useLoaderData } from "@remix-run/react";
 import  prisma  from "prisma/prisma";
 import useFilterProducts from "~/hooks/products/useFilterProduct";
+import { ProductSkeleton } from "~/components/ui/pos/skeleton_prueba";
 
 export const meta: MetaFunction = () => {
   return [
     { title: "Punto de venta" },
-    { name: "description", content: "Aquí puedes realizar las ventas de tus productos." },
+    { name: "pos", content: "Aquí puedes realizar las ventas de tus productos." },
   ];
 };
 
@@ -42,6 +42,12 @@ export default function Index() {
     const [productos, setProductos] = useState<any[]>([])
     const { products } = useLoaderData<typeof loader>();
     const { searchTerm, setSearchTerm, filteredProducts } = useFilterProducts(products)
+
+    //  NUEVO: Estado para controlar que ya estamos en el cliente
+    const [isClient, setIsClient] = useState(false);
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     const button = event.currentTarget
@@ -111,9 +117,6 @@ export default function Index() {
         return acumulador + producto.precio * producto.cantidad;
         }, 0);
 
-    //bages para seleccionar la categoria
-    const handleQuickCategory = useFilterProducts(products)
-
     const clearCart = () => {
         setProductos([]);
         
@@ -122,8 +125,8 @@ export default function Index() {
 
 
   return (
-    // <MainLayout className="flex flex-col bg-[#f6f6f6] dark:bg-[#252525]" as="main" Header={<Fragment></Fragment>}>
-    <MainLayout className="flex flex-col bg-[#f6f6f6] dark:bg-[#252525]" as="main" Header={<Fragment></Fragment>}>
+    
+    <MainLayout className="flex flex-col bg-[#f6f6f6] dark:bg-[#252525]" as="main" Header={<Fragment />}>
       {/* grid w-full grid-cols-3 gap-2.5 p-2.5 */}
       <div className="flex w-full gap-2.5 pl-2.5  h-[calc(100vh-80px)]">
         {/* className="col-span-2 h-full" */}
@@ -152,9 +155,11 @@ export default function Index() {
             </div>
 
             <ScrollArea className="flex-1 overflow-auto pt-2">
-                <div className="grid grid-cols-2 gap-3  pb-6 pt-1 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                <div className="grid grid-cols-2 lg:gap-5  pb-6 pt-1 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 mr-6">
 
-                    {filteredProducts.map((product) => (
+                    {isClient ? (
+                    
+                    filteredProducts.map((product) => (
                         
                     <button key={product.id} id={product.barCode}
                     name={`${product.name}/${product.price}/${product.category.name}`} onClick={handleClick}>
@@ -170,7 +175,14 @@ export default function Index() {
                             
                         </CardProduct>
                     </button>
-                ))}
+                ))
+                ) : (
+                    // Mientras se rehidrata tras un Ctrl+S, muestra un contenedor vacío temporal
+                    Array.from({ length: 8 }).map((_, index) => (
+                        <ProductSkeleton key={index} />
+                    ))
+                )
+            }
                 </div>
             </ScrollArea>
             

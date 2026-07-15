@@ -21,7 +21,7 @@ export default function TableCard({ data }: Props) {
         <>
             {data && data.TableHeader.map((tableHeader: any) => {
                 return (
-                    <Table className=" border-[#d1d1d1] w-full h-auto">
+                    <Table key={tableHeader.id} className=" border-[#d1d1d1] w-full h-auto">
                         <TableHeader>
                         <TableRow>
                             <TableHead className="hidden">{tableHeader.id}</TableHead>

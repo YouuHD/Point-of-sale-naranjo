@@ -8,13 +8,14 @@ import {
 type Props = {
     element: React.ReactElement;
     text?: string;
+    classname?: string;
 }
 
-export default function TooltipInfo({ element, text } : Props) {
+export default function TooltipInfo({ element, text , classname} : Props) {
     return (
-        <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
+        <TooltipProvider >
+            <Tooltip >
+                <TooltipTrigger asChild className={classname}>
                     <p>
                         {element}
                     </p>

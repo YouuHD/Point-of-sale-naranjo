@@ -12,7 +12,7 @@ export default function Header(){
         '/admin/rol' | '/admin/report' | '/admin/code';
     
     type PageNames = 
-    'Dashboard' | 'Punto de Venta' | 
+    'Dashboard' | 'Punto de Venta OLD' | 'Punto de Venta' | 
     'Inventario' | 'Administración' | 
     'Usuarios' | 'Productos' | 
     'Categorias' | 'Roles y permisos' | 
@@ -21,7 +21,7 @@ export default function Header(){
 
     const pageName: Record<PagePaths, PageNames> = {
         '/': 'Dashboard',
-        '/pos': 'Punto de Venta',
+        '/pos': 'Punto de Venta OLD',
         '/new_pos': 'Punto de Venta',
         '/inventory': 'Inventario',
         '/admin': 'Administración',
@@ -40,7 +40,7 @@ export default function Header(){
 
     const iconContent: Record<string, IconName> = {
         '/': 'home',
-        '/pos': 'cart',
+        '/pos': 'missing',
         '/new_pos': 'cart',
         '/inventory': 'inventory',
         '/admin': 'admin',
@@ -53,12 +53,12 @@ export default function Header(){
         
     }
 
-    const curretnIcon = iconContent[currentPath] || 'archive' as IconName;
+    const curretnIcon = iconContent[currentPath] || 'missing' as IconName;
 
     return (
         <header className="sticky top-0 z-50 flex h-14 lg:h-[60px] min-h-[60px] items-center justify-between gap-2 border-b  bg-[#fafbfb] px-6 dark:bg-gray-800/40">
 
-            <div className="flex justify-between items-center gap-2">
+            <div key={currentPath} className="flex justify-between items-center gap-2">
                 <IconComponent value={curretnIcon}/>
                 <h1 className="text-lg font-semibold text-gray-800 md:text-2x1">{currentPageName}</h1>
             </div>

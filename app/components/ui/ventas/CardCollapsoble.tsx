@@ -83,10 +83,10 @@ export default function CardCollapsoble({ id, type, textTitle, textHour, textDat
                                                     data={productData}
                                                 />
                                                 <p className="text-sm">Cantidad</p>
-                                                <Input className="col-span-3" id="cantity" placeholder="Cantidad"
-                                                value={product.cantity}
+                                                <Input className="col-span-3" id="cantidad" placeholder="Cantidad"
+                                                defaultValue={product.cantity}
                                                 />
-                                                <Input className="col-span-3" id="phone" placeholder="Introduce el nuevo producto"  
+                                                <Input className="col-span-3" id="new_pos" placeholder="Introduce el nuevo producto"  
                                                 />
                                                 
                                             </form>}

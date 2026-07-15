@@ -7,11 +7,11 @@ import TooltipInfo from "~/components/ui/general/TooltipInfo";
 import prisma from "prisma/prisma";
 import { deleteProduct } from "~/models/products/deleteProduct";
 import useFilterProducts from "~/hooks/products/useFilterProduct";
-
+import { useState, useEffect } from "react";
 import { RiArchive2Line } from "react-icons/ri";
 import { RiAddLine } from "react-icons/ri";
 import { RiCornerDownLeftFill } from "react-icons/ri";
-
+import { PaginationSale } from "~/components/ui/ventas/paginationSale";
 export const loader = async () => {
     const categories = await prisma.category.findMany();
     const productsAndCategories = await prisma.product.findMany({
@@ -20,13 +20,15 @@ export const loader = async () => {
         },
     });
 
-    console.log(productsAndCategories)
+
     return {
         products: productsAndCategories
     }
 }
 
 export const action = async ({ request }: ActionArgs) => {
+
+      
     try {
         const formData = await request.formData();
         const id = formData.get("id");
@@ -50,8 +52,25 @@ export default function Products() {
     const { products } = useLoaderData<typeof loader>();
     const { searchTerm, setSearchTerm, filteredProducts } = useFilterProducts(products)
 
+    //paginación
+      const [paginaActual, setPaginaActual] = useState(1);
+      const inventarioPorPagina = 6;
+    
+      useEffect(() => {
+        setPaginaActual(1);
+      }, [searchTerm]);
+    
+      const indiceInicial = (paginaActual -1 ) * inventarioPorPagina;
+      const indiceFinal = indiceInicial + inventarioPorPagina;
+    
+      const inventarioActual = filteredProducts.slice(indiceInicial, indiceFinal);
+    
+      const totalPaginas = Math.ceil(
+        filteredProducts.length / inventarioPorPagina
+      )
+
     return (
-        <div className="items-center justify-start h-screen w-full ">
+        <div className="items-center justify-start w-full ">
             <div className="m-3 space-y-4">
                 <h1 className="flex flex-row items-end mb-3 text-2xl text-[#252525] dark:text-white">
                     <RiArchive2Line className="text-[#5a6e8a] mr-1 w-10 h-10" />
@@ -88,8 +107,17 @@ export default function Products() {
                     </Link>
                 </div>
                 <div className="flex flex-col items-center justify-center">
-                    <TableProducts data={filteredProducts} />
+                    <TableProducts data={inventarioActual} />
                 </div>
+
+                {totalPaginas > 1 && (
+                    <section id="Paginacion" className="mt-6">
+                    <PaginationSale 
+                        currentPage={paginaActual} 
+                        totalPages={totalPaginas}
+                        onPageChange={setPaginaActual}/>
+                    </section>
+                )}
             </div>
 
         </div>

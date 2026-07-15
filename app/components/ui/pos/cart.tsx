@@ -1,7 +1,7 @@
 import { Button } from "../button";
 import ListComponent from "./list"
 import {IconComponent, IconName} from "~/components/ui/icon";
-import { useState } from "react";
+import { useState , useEffect} from "react";
 import PaymentView from "./paymentView";
 import CompleteView from "./completeView"
 
@@ -16,7 +16,7 @@ type Props = {
     subtotal: number;
     aumentarCantidad: (id: string) => void;
     disminuirCantidad: (id: string) => void;
-    clearCart: (id:string) => void;
+    clearCart: () => void;
 }
 
 type CheckoutStep = 
@@ -26,6 +26,12 @@ type CheckoutStep =
 
 
 export default function Cart({productos, subtotal, aumentarCantidad, disminuirCantidad, clearCart}: Readonly<Props>){
+    //Hidratación solución posible
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, [])
 
 
     const [checkoutStep , setCheckoutStep] = useState<CheckoutStep>("cart");
@@ -38,6 +44,11 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
 
     const [paymentMethod, setPaymentMethod] = useState<"cash" | "card">("cash");
 
+    // Si el componente se está recargando por HMR, esperamos a que monte en el cliente
+    if (!isMounted) {
+        return <aside className="hidden w-[400px] shrink-0 bg-card lg:flex border-l border-border" />;
+    }
+
     return(
         <aside className="hidden w-[400px] shrink-0 flex-col border-l border-border bg-card lg:flex">
             <div className="flex h-full min-h-0 flex-col">
@@ -48,7 +59,7 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
                     </div>
                 </section>
                 {
-                    checkoutStep === "cart" && (
+                    checkoutStep === "cart" ? (
                         <div className="flex h-full min-h-0 flex-col"> 
                             {/* Si no hay productos en el carrito se muestra el siguiente texto */}
                             {isCartEmpty && (
@@ -82,8 +93,8 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
                                         }
                                         onDelete={() => disminuirCantidad(producto.id)}
                                         onIncrease={() => aumentarCantidad(producto.id)}
-                                                    >
-                                    </ListComponent>
+                                                    />
+                                    
                                 ))}
                             </section>
                             
@@ -100,9 +111,9 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
                             </section>
                         </div>
                     )
-                }
+                : null}
                 {
-                    checkoutStep === "payment" && (
+                    checkoutStep === "payment" ? (
                         <div className="flex h-full min-h-0 flex-col">
                             <PaymentView 
                                 subtotal={subtotal}
@@ -116,10 +127,10 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
                                 />
                         </div>
                     )
-                }
+                : null}
 
                 {
-                    checkoutStep === "completed" && (
+                    checkoutStep === "completed" ? (
                         <div className="flex h-full min-h-0 flex-col">
                             <CompleteView 
                                 subtotal={subtotal}
@@ -127,14 +138,14 @@ export default function Cart({productos, subtotal, aumentarCantidad, disminuirCa
                                 onNewSale={() => {
                                     setCheckoutStep("cart")
                                 } }
-                                clearCart={() => clearCart("")}
+                                clearCart={() => clearCart()}
                                 cashReceived={cashReceived}
                                 cambio={cambio}
                                 paymentMethod={paymentMethod}
                                 />
                         </div>
                     )
-                }
+                : null}
                 
 
             </div>

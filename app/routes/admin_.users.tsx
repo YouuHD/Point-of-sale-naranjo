@@ -54,7 +54,7 @@ export default function Users() {
     const { searchTerm, setSearchTerm, filteredUser } = useFilterUsers(users)
 
     return (
-        <div className="items-center justify-start h-screen w-full">
+        <div className="items-center justify-start w-full">
             <div className="m-3 space-y-4">
                 <h1 className="flex flex-row items-end mb-3 text-2xl text-[#252525] dark:text-white">
                     <RiUser3Line className="text-[#5a6e8a] mr-1 w-10 h-10" />
